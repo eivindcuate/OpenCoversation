@@ -171,17 +171,23 @@ flowchart TD
 ---
 
 ## 9. Demo
+### OpenConversation — Product 2 Demonstration
 
-**Status:** No working demo or deployment yet.
+**Status:** working demo or not deployment yet.
 
-**Planned under-two-minute demo, after a functional prototype exists:**
-1. Open the app and show the **two large home-screen buttons**: **Notebook — Write & Show** and **Microphone — Live Captions**, each with a one-line description.
-2. Tap **Write & Show**, type a package-pickup request while offline, and display it in large text.
-3. If implemented, tap **Speak** to hear that typed message on the test phone.
-4. Return home and tap **Live Captions**. **Only demonstrate this step if genuine transcription works** on the device; show permission, Start / Stop, and visible captions.
-5. Invite Participant A to test the flow and compare it with Notes. Record permission-based feedback about whether the mode choice feels intuitive and useful.
+**[Watch the Product 2 Demo on YouTube](https://youtu.be/M_YIGcTK8AM)**
 
-**Screenshots, GIF, video, or live link:** [Add real evidence after the prototype exists. Do not add a broken screenshot reference.]
+This video demonstrates the current progress of OpenConversation, an iOS accessibility application designed to support communication between Deaf, hard-of-hearing, and hearing individuals.
+
+The application is designed around two communication modes:
+
+- **Write & Show:** A text-based communication experience where users can type and display messages.
+- **Live Captions:** A planned speech-to-text mode for reading spoken conversations.
+
+The demonstration provides evidence of the current implementation. Features still under development are documented separately in the project specification.
+
+**Technology:** Swift, SwiftUI, and Xcode.
+
 
 ---
 
