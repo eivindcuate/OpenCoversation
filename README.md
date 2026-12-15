@@ -193,16 +193,41 @@ The demonstration provides evidence of the current implementation. Features stil
 
 ## 10. Partner Feedback
 
-**Date and format:** [Pending prototype test — not yet conducted]
+**Date and format:** December 14, 2026 — Video call with Participant A (Deaf community member).
 
-- **Quote 1:** [Pending verified, permission-approved direct quote]
-- **Quote 2:** [Pending verified, permission-approved direct quote]
+During the video call, I had my partner try the OpenConversation prototype and asked for his feedback on its usability, features, and overall experience compared with his current Notes app.
 
-**What worked:** [Not yet tested]  
-**What didn't / was confusing:** [Not yet tested]  
-**What they'd want next:** [Not yet tested]
+**Partner statement:**
 
-**Test specifically:** Would the partner prefer the Notes-like screen over Notes? Can they identify the **Notebook** and **Microphone** mode buttons immediately? Is switching between modes straightforward? Is the captioning option actually helpful to them? Accept negative feedback as evidence, not a failure.
+> "I loved it, this is really helpful and I like how it simple to use and I feel more confident in communicating with this app. I also would like you to improve the UI a bit and make it have personality, but overall I loved it."
+
+*This statement is based on my recollection of the conversation. Exact wording and permission to publish should be confirmed.*
+
+
+**What worked:**
+
+- My partner found OpenConversation simple, straightforward, and easy to use.
+- He liked having multiple communication options instead of relying only on his Notes app.
+- He felt that OpenConversation offered a better experience than Notes because of its additional communication features.
+- He expressed that the application could help him feel more confident when communicating with hearing individuals.
+
+**What didn't / was confusing:**
+
+My partner did not report any specific problems with navigation or understanding the application. However, he suggested improving the user interface because he felt it could have more personality and visual appeal.
+
+**What they'd want next:**
+
+My partner would like a more polished and distinctive user interface while keeping the application simple and accessible. Based on his feedback, I plan to improve the color scheme, typography, spacing, and overall visual design without making the application more complicated.
+
+**What I learned:**
+
+This feedback showed me that a communication application should not only be functional but also comfortable and enjoyable to use. My partner appreciated the simplicity and communication options, so I want to preserve those strengths while improving the visual design.
+
+The feedback also helped me identify an important next step for Product 3: improving the user experience rather than adding unnecessary features.
+
+**Testing limitations:**
+
+The feedback session established my partner's initial reaction to the prototype, but it did not verify the reliability of Live Captions or measure how much time the application saves during real-world conversations.
 
 ---
 
