@@ -3,10 +3,10 @@
 > An accessibility-focused mobile communication companion offering two user-selected experiences: **Notebook / Write & Show** for written communication and **Microphone / Live Captions** for reading speech.
 
 **Partner:** Participant A (anonymous Deaf community member) · **Partner's role:** Primary user / discovery partner  
-**Team:** [Eivind Cuate-Orea] · **Course:** CMP 464/343 Product 2 · **Last updated:** November 11, 2026  
+**Developer:** Eivind Cuate-Orea · **Course:** CMP 464/343 Product 2 / Product 3 continuation · **Last updated:** December 17, 2026  
 **Live demo:** See Demo section (not yet deployed)
 
-> **Status:** Discovery and planning. The two-mode interface is a **proposed design**, not an interviewed partner's confirmed request. The primary partner has confirmed a preference for Notes-style writing; live-caption preferences so far come from a separate self-discovery reflection. No prototype or partner usability test has been completed.
+> **Status:** A SwiftUI prototype is implemented with Write & Show, text-to-speech, and an initial Live Captions feature. **On December 17, 2026, Live Captions successfully recognized and displayed my spoken words in an iOS 26.1 Simulator.** An earlier iOS 27.2 Simulator test failed to initialize speech recognition. This is a successful initial speech-to-text test, not yet verification of long conversations or physical-device reliability. Participant A also tried the prototype and gave feedback during a December 5 video call.
 
 ---
 
@@ -16,7 +16,7 @@ Participant A is a Deaf individual who interacts with hearing people in everyday
 
 His goal is to communicate comfortably and complete everyday interactions, including requests such as collecting a package. He reports that some hearing individuals are unfamiliar with written communication accommodations or are unwilling to participate. When an establishment shows little willingness to accommodate his preferred method, he may leave and go elsewhere.
 
-Unlike a business partner, Participant A is an individual end user. **Confirm with the instructor that an individual accessibility partner qualifies for Product 2.** Other Deaf and hard-of-hearing participants may be interviewed for additional perspectives; their needs should not be assumed to match Participant A's. A two-option home screen (**Notebook** and **Microphone**) is a product concept to test, **not** something Participant A requested in the interview.
+Unlike a business partner, Participant A is an individual end user. **Confirm with the instructor that an individual accessibility partner qualifies for Product 2**, if this has not already been approved. Other Deaf and hard-of-hearing participants may have different needs. The two-option home screen (**Notebook** and **Microphone**) began as my own design proposal, **not** a request from the first interview. Participant A later tried the prototype and liked having communication options during our December 5 video call.
 
 ---
 
@@ -33,7 +33,16 @@ Unlike a business partner, Participant A is an individual end user. **Confirm wi
 
 **Follow-up questions:** How often does he leave an establishment? Which steps of Notes communication are inconvenient? Would a single communication interface improve his experience, or would he rather keep using Notes? What specifically went wrong when using ZVRS over Wi-Fi?
 
-### Conversation #2 · [9/11/26] · Self-discovery reflection · with Hard-of-Hearing Researcher (not the Product 2 partner)
+### Conversation #2 · December 5, 2026 · Video-call feedback · with Primary Deaf Participant
+
+- **Format:** Video call. Participant A tried the OpenConversation prototype.
+- **What worked:** He found the app simple and straightforward to use, appreciated its communication options, and said he preferred the experience to his Notes app because of the additional features.
+- **What he wanted next:** Improve the visual appearance of the UI and give it more personality while keeping it easy to use.
+- **Confidence:** He said the app helped him feel more confident about communicating.
+- **Evidence:** His recollected statement is documented in Section 10. Exact wording and permission to publish it still need confirmation.
+- **Timeline:** This conversation happened **after the November 30 Product 2 deadline**, so it is documented as later feedback rather than evidence completed before that deadline.
+
+### Additional self-discovery reflection · with Hard-of-Hearing Researcher (not the Product 2 partner)
 
 - **Their goals:** Follow multi-speaker conversations, especially while doing other tasks; identify speakers in captions; recover information missed while concentrating.
 - **How the work happens today:** Sometimes uses Apple Live Listen and live transcription. Live Listen's microphone position can affect clarity, and amplification sometimes produces an uncomfortable ringing or echo-like effect. Live transcription helps but, in the researcher's experience, captions are not labeled by speaker.
@@ -42,7 +51,7 @@ Unlike a business partner, Participant A is an individual end user. **Confirm wi
 - **What they've tried / wish existed:** Speaker labels such as Person 1/Person 2; captions on a nearby phone **or** computer depending on the situation (not simultaneous displays); manual Start Captions; occasional glances with the ability to scroll back; access to past captions until the end of the day, followed by automatic deletion. Manual early deletion remains undecided.
 - **Best quote:** “I never found out what they said.” [Researcher's own account; use only if appropriate for the submission.]
 
-**Research distinction:** This self-reflection informs the proposed Microphone / Live Captions mode but does **not** substitute for validating the primary Deaf partner's problem or preferences. The idea to show both a Notebook and a Microphone button on the home screen is a design decision made after discovery, not a finding from either interview.
+**Research distinction:** This self-reflection informs the proposed Microphone / Live Captions mode but does **not** substitute for validating the primary Deaf partner's problem or preferences. The two-button home screen began as a design decision rather than a request from the initial interview. Participant A subsequently liked the communication choices when trying the prototype on December 5; the self-reflection alone does not establish his needs.
 
 ---
 
@@ -84,27 +93,27 @@ flowchart TD
 
 | Area | Today (existing) | Desired / proposed | Gap |
 |---|---|---|---|
-| Written communication | Participant A prefers offline Notes and exchanges messages with hearing people. | **Confirmed preference:** retain simple, comfortable writing. **Proposed:** a dedicated Notebook / Write & Show mode. | The partner has **not** said a new interface is better than Notes; some hearing people may still refuse to participate. |
-| Spoken response | A separate voice-output app serves as a backup. | **Proposed:** a Speak button within Write & Show. | Whether switching apps is a meaningful burden has not been confirmed by Participant A. |
-| Understanding spoken replies | Participant A sometimes uses Ava to read transcribed speech. | **Proposed:** a separate Microphone / Live Captions mode that the user manually starts. | Transcription accuracy, offline capability, and usefulness for the primary partner still need testing. |
+| Written communication | Participant A prefers offline Notes and exchanges messages with hearing people. | **Implemented:** a dedicated Write & Show mode with a large-message display. | In the December 5 prototype call, he said he preferred this experience to Notes; this has not yet been measured in real-world interactions, and some people may still refuse to participate. |
+| Spoken response | A separate voice-output app serves as a backup. | **Implemented:** a Speak Message button in Write & Show using Apple text-to-speech. | Whether this saves time compared with his existing voice-output app has not been measured. |
+| Understanding spoken replies | Participant A sometimes uses Ava to read transcribed speech. | **Implemented, initially tested:** a separate Start/Stop Live Captions mode that recognized my voice in an iOS 26.1 Simulator. | Reliability, offline recognition, and benefits for Participant A during actual conversations still need testing. |
 | Connectivity | Notes works offline; Participant A reports connectivity issues with some other tools. | **Confirmed preference:** essential written communication should work offline. | Offline live speech recognition is not guaranteed; test the actual phones and recognition engines. |
 | Group conversations | Separate self-discovery found captions without speaker labels confusing. | **Researcher preference:** speaker-labeled captions, eventually on a phone or computer. | This is **not** a confirmed requirement from Participant A and is not part of the initial MVP. |
-| Mode selection | Notes and other tools are separate experiences today. | **Proposed:** home screen with two large **icon + title + description** choices, plus a way to return home and switch modes. | Usability and partner preference must be validated rather than assumed. |
+| Mode selection | Notes and other tools are separate experiences today. | **Implemented:** a home screen with two large **icon + title + description** choices and navigation to each mode. | Participant A liked the options during the December 5 feedback call; broader usability remains untested. |
 
-**Solution type:** **Custom cross-platform app with optional automated functions (provisional).** Two user-controlled modes may make different communication methods easy to access without categorizing people as "Deaf mode" or "Hard-of-Hearing mode." Technology may reduce friction but cannot make an unwilling person cooperate. This must be tested against the partner's existing Notes workflow.
+**Solution type:** **Native iOS app using Swift and SwiftUI.** Two user-controlled modes may make different communication methods easy to access without categorizing people as "Deaf mode" or "Hard-of-Hearing mode." Participant A responded positively to the prototype, but real-world usefulness still needs testing. Technology cannot make an unwilling person cooperate.
 
 ---
 
 ## 6. Features & Benefits
 
-**Proposed opening experience:** On launch, show **two large choices**—a **notebook icon labeled "Write & Show"** with the description "Type and display messages," and a **microphone icon labeled "Live Captions"** with the description "Read speech as text." Both are available to any user; no diagnosis- or identity-based mode selection. Keep clear labels, large touch targets, sufficient contrast, screen-reader labels, and an always-visible way back to the mode chooser. **Not yet partner-tested.**
+**Current opening experience:** On launch, two large cards let the user select **Write & Show** or **Live Captions**. Both are available to any user, with no diagnosis- or identity-based mode selection. The existing Live Captions card still displays "Coming Soon" even though the feature now has a working basic simulator test; this label should be updated in a later UI change. Participant A tried the prototype and appreciated having options. His feedback suggests improving the app's visual personality while preserving readable text and simple navigation.
 
 | Feature (what it does) | Benefit for the partner / users | MVP or Later? |
 |---|---|---|
-| Home screen with two labeled icon buttons (Notebook / Microphone) | Simple choice of communication method without forcing a default | **MVP interface**, proposed; test usability |
-| **Write & Show mode:** offline typed message and large readable display | Preserves the writing approach Participant A already prefers | **MVP core**, compare against Notes |
-| **Write & Show mode:** tap Speak to read typed text aloud | Optional spoken output without opening a separate app | **MVP candidate**, validate with Participant A |
-| **Live Captions mode:** tap Start / Stop, display recognized words | Lets a user read a hearing person's speech when transcription is desired | **MVP stretch**, only if feasible and validated; do not show a dead button |
+| Home screen with two labeled icon buttons (Notebook / Microphone) | Simple choice of communication method without forcing a default | **MVP implemented**; partner liked the options |
+| **Write & Show mode:** typed message and large readable display | Preserves the writing approach Participant A already prefers | **MVP implemented**; partner preferred the prototype to Notes in initial feedback |
+| **Write & Show mode:** tap Speak to read typed text aloud | Optional spoken output without opening a separate app | **MVP implemented** using `AVSpeechSynthesizer` |
+| **Live Captions mode:** tap Start / Stop, display recognized words | Lets a user read a hearing person's speech when transcription is desired | **Basic live transcription verified December 17, 2026, in iOS 26.1 Simulator**; longer-session and device testing still needed |
 | Scroll back through earlier captions | Helps recover speech missed while working | **Later / caption-mode improvement**; expressed in self-discovery |
 | Temporarily retain captions until end of day and automatically delete them | Lets captions be reviewed later while limiting retention | **Later**, based on self-discovery; privacy and consent review needed |
 | Speaker labels (Person 1, Person 2) | May help follow group conversations | **Later**, advanced diarization; accuracy not promised |
@@ -114,43 +123,53 @@ flowchart TD
 **MVP (2–3 feature priorities, subject to partner confirmation):**
 1. **Mode-selection home screen:** a notebook icon / Write & Show card and a microphone icon / Live Captions card, with descriptive labels.
 2. **Working offline Write & Show mode**, including optional text-to-speech if the partner finds it useful.
-3. **Functional user-started Live Captions mode** only after testing the available speech-recognition technology and validating demand. If not achievable in the class window, mark it "Coming later" in mockups or omit it from the deployed MVP rather than implying it works.
+3. **Live Captions mode:** The initial user-started speech-to-text experience now recognizes voice in the iOS 26.1 Simulator. Next, verify longer conversations, Start/Stop behavior, and preservation of earlier captions.
 
 **Later:** Scrollback and retention in live captions; end-of-day expiration; speaker diarization; improved offline transcription; a web/computer caption viewer; optional user-approved quick replies.
 
 **Not doing (Product 2):** Guaranteed offline speech recognition; automatic sign-language interpretation; reliable identification of all overlapping speakers; always-on microphone recording; permanent cloud transcript storage; unsolicited AI replies; forcing cooperation from unwilling people; user classification by Deaf versus hard-of-hearing labels.
 
-**Acceptance questions to test:** Would Participant A choose Write & Show instead of Notes? Can a new participant recognize what both buttons do without instructions? Can users switch modes without losing control of the conversation?
+**Acceptance questions to test:** Participant A reported preferring the prototype to Notes during the December 5 video call. Can he complete a real interaction with it? Can new participants recognize both mode buttons without instructions? Can Live Captions run through a longer exchange, stop, and restart without losing important text?
 
 ---
 
 ## 7. Tech Stack & Architecture
 
-OpenConversation is a native iPhone app written in **Swift**. The first demo focuses on **Write & Show**, and the home screen labels **Live Captions** as **Coming Soon**.
+OpenConversation is a native iPhone app written in **Swift** using **SwiftUI**. The Product 2 demo focuses on **Write & Show**, while Product 3 adds an initial **Live Captions** screen and speech-recognition service.
 
 | Part | Choice | Why it fits |
 |---|---|---|
-| Interface | **SwiftUI** | Builds the note editor, pinch-to-enlarge text, and Conversations list with native iPhone controls. |
-| Local storage | **SwiftData** | Saves typed messages, transcribed replies, and optional expiration times on the iPhone so saved conversations can be reopened offline. |
-| Speech-to-text | **Apple’s Speech framework** | Converts a spoken reply into text and inserts it into the same note when someone uses the red microphone. |
-| Back end | **No custom server** | The app manages notes and deletion on the iPhone and uses Apple’s Speech framework for spoken replies. |
-| Build and demo | **Xcode** | Builds and runs the app on an iPhone so the microphone and permissions can be tested on the demo device. |
+| Interface | **SwiftUI** | Builds the mode selector, editable message screen, full-screen readable display, and Live Captions view. **Implemented.** |
+| Text-to-speech | **AVFoundation / `AVSpeechSynthesizer`** | Reads typed messages aloud from Write & Show. **Implemented.** |
+| Audio capture | **AVFoundation / `AVAudioEngine`** | Captures microphone audio for speech recognition. **Implemented.** |
+| Speech-to-text | **Apple's Speech framework (`SFSpeechRecognizer`)** | Turns microphone audio into text. **Basic transcription confirmed in iOS 26.1 Simulator.** |
+| View state | **`ObservableObject`, `@StateObject`, `@Published`** | Connects the speech service to the caption UI. **Implemented.** |
+| Local storage | **SwiftData (planned)** | Intended for future saved conversations and optional expiration; **not implemented** in the current app. |
+| Back end | **No custom server** | The current prototype does not have its own backend or cloud transcript database. Apple's recognition service may have its own network requirements. |
+| Build and demo | **Xcode and iOS Simulator** | The app was tested in an iOS 26.1 Simulator. Physical-device behavior remains unverified. |
 
 ### Architecture
 
-**Write & Show** opens to a blank note ready to type. Either person can type directly or tap the red microphone to dictate a reply. The **Conversations** list lets users reopen an exchange, keep it, set it to auto-delete, or delete it immediately. The app clears expired conversations when it opens or returns to the foreground, before displaying the list. Typing, displaying, and reopening notes work offline. Offline speech recognition will be tested on the demo iPhone.
-
 ```mermaid
 flowchart TD
-    H["Home"] --> W["Write & Show note"]
-    H --> L["Live Captions · Coming Soon"]
-    W -->|"Tap red microphone"| S["Apple Speech framework"]
-    S -->|"Insert spoken reply as text"| W
-    W -->|"Save conversation"| D[("Local SwiftData storage")]
-    W --> C["Conversations list"]
-    C -->|"Reopen saved note"| W
-    C -->|"Load, keep, set expiration, or delete"| D
+    A["MyApp.swift"] --> B["ContentView.swift: choose mode"]
+    B --> C["WriteShowView.swift"]
+    B --> D["LiveCaptionsView.swift"]
+    C --> E["LargeMessageView: display typed message"]
+    C --> F["AVSpeechSynthesizer: speak message"]
+    D --> G["LiveCaptionService.swift"]
+    G --> H["AVAudioEngine: capture microphone audio"]
+    H --> I["SFSpeechRecognizer: recognize speech"]
+    I --> J["Published transcript shown in LiveCaptionsView"]
 ```
+
+### Live Captions test — December 17, 2026
+
+I initially received a **`Failed to initialize recognizer`** error in the **iOS 27.2 Simulator**. After testing the same Live Captions implementation in an **iOS 26.1 Simulator**, it successfully picked up my spoken voice and displayed the recognized words on-screen. The transcription worked well during this initial test.
+
+This is an important **working speech-to-text milestone**, but it does not yet prove that captions will continue uninterrupted through long conversations, work reliably on physical iPhones, or function offline. The current recognition service can stop when it receives a final recognition result, and it does not preserve a full conversation history. Those are my next improvements.
+
+**Not yet built:** SwiftData saved conversations, conversation expiration/deletion, speaker identification, and captions on a computer.
 
 ---
 
@@ -158,22 +177,22 @@ flowchart TD
 
 **The problem we heard:** You prefer writing messages to communicate with hearing people. Some people do not know how to communicate with you this way, and some do not want to participate. When that happens, you may feel uncomfortable and choose another establishment.
 
-**What we're building:** We are proposing a simple phone application that opens with **two clear options**: a **notebook for Write & Show** and a **microphone for Live Captions**. Write & Show lets you type and display a message and may let you speak it aloud. Live Captions would let you read someone else's spoken words, if testing shows it works well enough.
+**What we're building:** OpenConversation is a working SwiftUI prototype with **two clear options**: a **notebook for Write & Show** and a **microphone for Live Captions**. Write & Show lets you type, display, and optionally speak a message aloud. Live Captions has now successfully displayed recognized speech during an iOS 26.1 Simulator test, although longer-term reliability is still being tested.
 
-**How it will help:** Our aim is to make written communication easy to access and to offer a backup without forcing you to change your preferred method. We **have not** demonstrated that this is better than Notes or that it saves time, so we want your feedback before committing to the final features.
+**How it will help:** Our aim is to make written communication easy to access and offer a speech-to-text option without forcing you to change your preferred method. In the December 5 video call, you said you preferred the prototype to Notes and liked its communication options. We still need real-world testing to measure whether it saves time or reduces communication difficulties.
 
-**What you'll need to do:** Choose a mode, write or read messages, and tell us in a voluntary test what feels comfortable, unnecessary, or confusing. You should be able to switch modes, but the other person's willingness to communicate will still matter.
+**What you'll need to do:** Choose a mode and type or read messages. In Live Captions, tap Start Captions to begin recognition and Stop Captions to end it. You can share feedback on what feels comfortable or confusing; the other person's willingness to communicate still matters.
 
 **What it won't do (yet):** It will not translate sign language through the camera, guarantee accurate captions in noisy rooms, always work without internet for speech transcription, or make an unwilling person cooperate. Written messages are intended to work offline.
 
-**Partner approval:** This two-mode screen and feature set are a **proposal to show Participant A**, not something he has requested or approved.
+**Partner feedback:** Participant A tried the prototype on December 5, 2026, liked its simplicity and multiple communication options, and suggested a more distinctive visual design. This is early positive feedback, not approval of every planned feature or proof of Live Captions reliability.
 
 ---
 
 ## 9. Demo
 ### OpenConversation — Product 2 Demonstration
 
-**Status:** working demo or not deployment yet.
+**Status:** Product 2 prototype demonstration available; app not publicly deployed.
 
 **[Watch the Product 2 Demo on YouTube](https://youtu.be/M_YIGcTK8AM)**
 
@@ -184,7 +203,15 @@ The application is designed around two communication modes:
 - **Write & Show:** A text-based communication experience where users can type and display messages.
 - **Live Captions:** A planned speech-to-text mode for reading spoken conversations.
 
-The demonstration provides evidence of the current implementation. Features still under development are documented separately in the project specification.
+This video documents the **earlier Product 2 prototype**, before the successful Live Captions test. It should not be described as proof that the newer speech-to-text implementation worked at the time the video was made.
+
+### Product 3 — Live Captions milestone (December 17, 2026)
+
+**[Watch the Live Captions Demonstration on YouTube Shorts](https://youtube.com/shorts/7Rx-vMXSflU?feature=share)**
+
+**Tested:** Live speech-to-text recognized my voice and displayed captions successfully in an **iOS 26.1 Simulator**. The earlier **iOS 27.2 Simulator** produced a recognizer-initialization error.
+
+**Demo evidence:** I uploaded a short video of the working Live Captions feature. This documents my initial successful simulator test; it does not yet establish reliability during long conversations or on a physical iPhone.
 
 **Technology:** Swift, SwiftUI, and Xcode.
 
@@ -193,7 +220,7 @@ The demonstration provides evidence of the current implementation. Features stil
 
 ## 10. Partner Feedback
 
-**Date and format:** December 14, 2026 — Video call with Participant A (Deaf community member).
+**Date and format:** December 5, 2026 — Video call with Participant A (Deaf community member), after the November 30 Product 2 deadline.
 
 During the video call, I had my partner try the OpenConversation prototype and asked for his feedback on its usability, features, and overall experience compared with his current Notes app.
 
@@ -227,7 +254,7 @@ The feedback also helped me identify an important next step for Product 3: impro
 
 **Testing limitations:**
 
-The feedback session established my partner's initial reaction to the prototype, but it did not verify the reliability of Live Captions or measure how much time the application saves during real-world conversations.
+The feedback session established my partner's initial reaction to the prototype, but it did not verify the reliability of Live Captions or measure how much time the application saves during real-world conversations. My **December 17 simulator test** later demonstrated basic speech recognition with my own voice; this does not replace testing the feature with my partner. The rubric also requires a second verified direct quote.
 
 ---
 
@@ -245,12 +272,14 @@ The feedback session established my partner's initial reaction to the prototype,
 
 **Learning so far:** I originally imagined a live-captioning application with many automated features. Interviewing Participant A showed that his trusted method is already a simple, offline Notes workflow. His largest reported difficulty is often another hearing person's unfamiliarity with—or unwillingness to participate in—written communication. Better technology cannot guarantee that cooperation. A separate hard-of-hearing self-discovery reflection highlighted different needs: reading group speech, identifying speakers, and reviewing missed captions while focused on coding.
 
-**Design decision under consideration:** Instead of assuming one communication workflow suits everyone, I proposed **one mobile app that starts with two large, labeled mode buttons**: **Notebook / Write & Show** and **Microphone / Live Captions**. The buttons describe an activity rather than labeling users as Deaf or hard of hearing. **This is a proposed design, not a partner-validated feature.**
+**Design decision and feedback:** Instead of assuming one communication workflow suits everyone, I built **one native iOS app with two large, labeled mode buttons**: **Notebook / Write & Show** and **Microphone / Live Captions**. The buttons describe activities rather than labeling users as Deaf or hard of hearing. Participant A tried the prototype on December 5 and liked the options, but further usability and real-world testing are still needed.
 
 **How I investigated:** Interviewed the primary Deaf participant, wrote a current-workflow map from a package-pickup example, gathered self-discovery notes about group conversations, used the course's spec template, and used AI assistance to structure findings and distinguish confirmed evidence from assumptions.
 
 **What AI could get wrong:** Generated direct quotes, invented numerical costs, interpreting a willingness-to-accommodate problem as solely technological, assuming Participant A wants a unified two-mode app, or claiming Expo inherently offers fully offline, reliable live speech recognition. No feature is validated just because it looks promising on a mockup.
 
-**What I'd do differently / next:** Verify the interview date and exact partner quotes; confirm the workflow with Participant A; measure the frequency and effects of leaving establishments; show a simple two-button home-screen mockup; test whether Write & Show improves on Notes; validate whether Live Captions is valuable to the partner; and build/test only technically feasible features before submitting a demo.
+**December 17 debugging breakthrough:** I initially saw `Failed to initialize recognizer` in an **iOS 27.2 Simulator**. Testing in an **iOS 26.1 Simulator** allowed OpenConversation to pick up my voice and display live recognized text. This taught me to compare testing environments before assuming that all failures come from my Swift code. It does not establish the exact root cause of the newer simulator failure.
 
-**Status:** Discovery and planning. Development and partner feedback are pending.
+**What I'd do differently / next:** Verify the interview date and exact partner quotes; confirm the current workflow with Participant A; measure the effects of communication barriers; record the successful Live Captions test; improve continuous captioning and transcript retention; test on a physical device when practical; and update the UI based on feedback. See [LEARNING.md](LEARNING.md) for detailed notes.
+
+**Status:** Product 2 prototype and partner feedback documented. Product 3 **basic Live Captions speech recognition works in the iOS 26.1 Simulator**, while longer-session listening, real-device testing, and UI improvements remain in progress.
