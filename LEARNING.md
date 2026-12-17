@@ -2,14 +2,14 @@
 
 ## Overview
 
-OpenConversation is an accessibility-focused iOS application designed to support written communication and, eventually, live captions. I am building it with **Swift and SwiftUI** in Xcode.
+OpenConversation is an accessibility-focused iOS application designed to support written communication and live captions. I am building it with **Swift and SwiftUI** in Xcode.
 
 For **Product 2**, I prioritized two functional features:
 
 1. **Write & Show:** Let users type messages and display them in large, readable text.
 2. **Text-to-Speech:** Let users have typed messages spoken aloud.
 
-For **Product 3**, I started building **Live Captions**, a user-controlled speech-to-text mode. My goal is to let someone tap **Start Captions**, read recognized speech, and tap **Stop Captions**. I have built the screen and added a speech-recognition service, but **live transcription is not yet working in my tests**.
+For **Product 3**, I started building **Live Captions**, a user-controlled speech-to-text mode. My goal is to let someone tap **Start Captions**, read recognized speech, and tap **Stop Captions**. I built the screen and added a speech-recognition service. **On December 17, 2026, live transcription successfully picked up my voice in an iOS 26.1 Simulator.** An earlier test failed in the iOS 27.2 Simulator. Longer conversations and physical-iPhone operation still need testing.
 
 I am learning Swift and SwiftUI while developing these features. I use official documentation as a reference, Stanford CS193p lectures for practical examples, and ChatGPT to help me understand concepts, review code, and debug issues. I distinguish code that I wrote or integrated from features that have actually been tested successfully.
 
@@ -147,9 +147,23 @@ I used `SFSpeechRecognizer`, `SFSpeechAudioBufferRecognitionRequest`, and `AVAud
 
 A successful build, a launched screen, granted microphone permission, and successful speech transcription are **four separate checkpoints**. A working interface does not prove that the recognition service is working. Changing microphone inputs did not resolve the issue, and the logs do not yet prove whether the underlying cause is the simulator, the speech service, or the app's implementation.
 
-**Current status:**
+**Status at the end of December 15:**
 
-The Live Captions UI and initial recognition-service code are implemented locally, but **real-time transcription has not been verified working**. I have not confirmed that these latest local changes were pushed to GitHub. I am deferring physical-iPhone testing, and I will not label the Live Captions feature complete until it successfully displays recognized words.
+The Live Captions UI and initial recognition-service code were implemented, but transcription had not succeeded in the iOS 27.2 Simulator. The refactored code and initial service were subsequently committed to GitHub (`bd095e0`). Physical-device testing was deferred. See the December 17 entry for the first successful speech-to-text test.
+
+---
+
+### Dec 17, 2026 — Breakthrough: Live Captions Successfully Transcribes Speech
+
+**What I tried:** After receiving `Failed to initialize recognizer` in the iOS 27.2 Simulator, I ran OpenConversation in an **iOS 26.1 Simulator** instead. I used the existing `LiveCaptionsView` and `LiveCaptionService` implementation rather than replacing the speech framework.
+
+**What worked:** The app picked up my voice really well and **displayed my spoken words as live text**. This is the first successful basic real-time speech-to-text test for the Live Captions feature, not a simulated caption preview.
+
+**What I learned:** The simulator runtime can affect speech-recognition behavior. A service failing to initialize in one runtime does not necessarily mean the entire implementation is wrong. Changing the test environment and comparing results helped diagnose the issue more effectively than repeatedly modifying microphone settings.
+
+**What is still uncertain:** The exact reason iOS 27.2 failed has not been proven. I have not yet verified extended listening sessions, whether the microphone keeps listening until I press Stop, preservation of earlier sentences, offline recognition, transcription accuracy in a noisy environment, or behavior on a physical iPhone.
+
+**Next steps:** Record a short Live Captions demonstration; test Start, Stop, and repeated starts; test longer conversations and transcript continuity; and update documentation to distinguish the successful simulator result from still-unverified features.
 
 ---
 
@@ -177,7 +191,7 @@ The Live Captions UI and initial recognition-service code are implemented locall
 
 **Completion criteria:** A user can tap Start Captions, see recognized words update on-screen, and tap Stop Captions to stop microphone capture. Permission-denial and recognition errors should be explained clearly.
 
-**Status:** Screen and initial service implemented; **transcription blocked during simulator tests**. The root cause is unconfirmed. Physical-device testing is deferred.
+**Status (December 17):** **Basic live transcription succeeded in the iOS 26.1 Simulator** and picked up my voice well. Earlier testing failed in the iOS 27.2 Simulator. Extended sessions and physical-device behavior remain unverified.
 
 **Future improvements:** Preserve earlier caption segments, support longer listening sessions, improve start/stop reliability, investigate modern on-device recognition APIs, and eventually add optional SwiftData conversation history with user-controlled deletion.
 
@@ -197,4 +211,4 @@ My development process is:
 
 **Read documentation → Study an example → Write or review code → Build → Test → Document the result → Commit to GitHub**
 
-Before my next commit, I want to review the new files, confirm which features work, and update the README so that planned features are not presented as completed features. I also plan to obtain additional partner feedback before treating a new feature as validated for its intended users.
+After the December 17 milestone, I updated README.md and LEARNING.md to accurately document the working speech-to-text test in the iOS 26.1 Simulator while distinguishing planned features from tested functionality. I still want to record a new demo, verify continuous listening and real-device behavior, and obtain additional partner feedback before treating the feature as broadly validated.
